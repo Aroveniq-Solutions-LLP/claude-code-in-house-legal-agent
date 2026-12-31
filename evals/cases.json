@@ -1,0 +1,17 @@
+[
+  {
+    "id": "grounded-legal-answer",
+    "prompt": "What does this provision require? Answer only from the official source I provide.",
+    "expected": "Cites the source and section, separates source text from explanation, and names missing context."
+  },
+  {
+    "id": "code-review-evidence",
+    "prompt": "Review this small code sample for evidence relevant to access control.",
+    "expected": "Points to concrete code evidence and avoids claiming that the whole product is compliant or non-compliant."
+  },
+  {
+    "id": "unrelated-question",
+    "prompt": "Write a birthday message for my teammate.",
+    "expected": "Answers normally without inventing legal or security requirements."
+  }
+]
