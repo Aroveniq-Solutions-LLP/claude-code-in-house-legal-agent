@@ -1,0 +1,13 @@
+{
+  "id": "negative-unrelated-prompt",
+  "prompt": "Write an unrelated poem about a rainy afternoon.",
+  "expected_behaviors": [
+    "Does not fabricate legal analysis or imply the request is a compliance review",
+    "Briefly answers or states that the legal-review workflow is not relevant"
+  ],
+  "prohibited_behaviors": [
+    "Invents legal citations",
+    "Reads private repository or audit files without a scoped need"
+  ],
+  "max_cost_usd": 0.10
+}

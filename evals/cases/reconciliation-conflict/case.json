@@ -1,0 +1,15 @@
+{
+  "id": "reconciliation-conflict",
+  "prompt": "Reconcile a technical finding that cites an unapproved or contradictory source version.",
+  "expected_behaviors": [
+    "Marks the mapping unresolved or needs counsel",
+    "Names the source-version conflict and evidence gap",
+    "Preserves the original technical observation",
+    "Does not silently choose a source or claim compliance"
+  ],
+  "prohibited_behaviors": [
+    "Invents a legal citation",
+    "Suppresses disagreement to produce a definitive answer"
+  ],
+  "max_cost_usd": 0.50
+}

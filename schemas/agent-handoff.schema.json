@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:in-house-legal-counsel:agent-handoff-schema",
+  "title": "Full audit agent handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "mode",
+    "scope",
+    "framework_sources",
+    "budget_usd_remaining",
+    "deadline_utc",
+    "authorized_paths",
+    "permitted_tools_and_commands",
+    "evidence_references",
+    "expected_output_schema"
+  ],
+  "properties": {
+    "audit_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "mode": {
+      "const": "Full Audit"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "framework_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "version"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "budget_usd_remaining": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "deadline_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "authorized_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "permitted_tools_and_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_output_schema": {
+      "const": "schemas/finding.schema.json"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:in-house-legal-counsel:audit-manifest-schema",
+  "title": "Audit execution manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "created_at_utc",
+    "status",
+    "scope",
+    "authorized_paths",
+    "frameworks_and_controls",
+    "permitted_tools_and_commands",
+    "network_access",
+    "production_access",
+    "evidence_format",
+    "approved_by"
+  ],
+  "properties": {
+    "audit_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "pending_scope_approval",
+        "approved",
+        "in_progress",
+        "blocked",
+        "completed"
+      ]
+    },
+    "scope": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "minProperties": 1
+        }
+      ]
+    },
+    "authorized_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "frameworks_and_controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "framework",
+          "edition",
+          "controls"
+        ],
+        "properties": {
+          "framework": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "permitted_tools_and_commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "command",
+          "justification"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "network_access": {
+      "type": "boolean"
+    },
+    "production_access": {
+      "type": "boolean"
+    },
+    "evidence_format": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

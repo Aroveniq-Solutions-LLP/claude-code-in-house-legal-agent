@@ -1,0 +1,30 @@
+services:
+  review:
+    image: python:3.12-slim
+    working_dir: /workspace
+    user: "65532:65532"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - python -m venv --system-site-packages /tmp/audit-venv && export PATH=/tmp/audit-venv/bin:$PATH && exec "$@"
+      - --
+    command: ["python", "-c", "import time; time.sleep(86400)"]
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2.0
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    volumes:
+      - type: bind
+        source: ./input/repository
+        target: /workspace
+        read_only: true
+      - type: bind
+        source: ./output
+        target: /output

@@ -1,0 +1,68 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "mcp__legal_sources__list_registered_sources",
+      "mcp__legal_sources__read_retrieval_results",
+      "mcp__legal_sources__get_code_upload_location",
+      "Bash(python scripts/setup_environment.py)",
+      "Bash(py -3 scripts/setup_environment.py)",
+      "Bash(python3 scripts/setup_environment.py)"
+    ],
+    "ask": [
+      "Bash(python scripts/setup_environment.py --configure-mcp)",
+      "Bash(py -3 scripts/setup_environment.py --configure-mcp)",
+      "Bash(python3 scripts/setup_environment.py --configure-mcp)",
+      "Bash(python scripts/setup_environment.py --install-mcp --configure-mcp)",
+      "Bash(py -3 scripts/setup_environment.py --install-mcp --configure-mcp)",
+      "Bash(python3 scripts/setup_environment.py --install-mcp --configure-mcp)",
+      "Bash(python scripts/setup_environment.py --pull-sandbox-image)",
+      "Bash(py -3 scripts/setup_environment.py --pull-sandbox-image)",
+      "Bash(python3 scripts/setup_environment.py --pull-sandbox-image)",
+      "Bash(python scripts/install_git_hooks.py)",
+      "Bash(py -3 scripts/install_git_hooks.py)",
+      "Bash(python3 scripts/install_git_hooks.py)",
+      "Bash(python scripts/package_plugin.py)",
+      "Bash(py -3 scripts/package_plugin.py)",
+      "Bash(python3 scripts/package_plugin.py)",
+      "mcp__legal_sources__check_registered_source",
+      "mcp__legal_sources__refresh_pdf_candidates",
+      "mcp__legal_sources__stage_repository_snapshot",
+      "mcp__legal_sources__run_sandbox_command"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./.vault-token)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./.vault-token)",
+      "Write(./.env)",
+      "Write(./.env.*)",
+      "Write(./secrets/**)",
+      "Write(./.vault-token)",
+      "Edit(./audit_sessions/**/sandbox/input/repository/**)",
+      "Write(./audit_sessions/**/sandbox/input/repository/**)",
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/guard_command.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

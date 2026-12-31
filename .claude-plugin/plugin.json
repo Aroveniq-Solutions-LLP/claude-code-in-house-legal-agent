@@ -1,0 +1,9 @@
+{
+  "name": "in-house-legal-counsel-agent",
+  "version": "0.1.0",
+  "description": "Local-first, source-grounded legal and technical compliance review scaffold.",
+  "license": "Proprietary",
+  "author": {
+    "name": "In-house Legal Counsel Agent contributors"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:in-house-legal-counsel:finding-schema",
+  "title": "Compliance finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "requirement_id",
+    "applicable_provision_or_control",
+    "classification",
+    "severity",
+    "risk",
+    "affected_component",
+    "source_references",
+    "evidence",
+    "validation_performed",
+    "confidence",
+    "limitations",
+    "recommended_remediation",
+    "reconciliation_status"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "requirement_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "applicable_provision_or_control": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "enum": [
+        "CONFIRMED_FAILURE",
+        "POTENTIAL_FAILURE",
+        "MISSING_EVIDENCE",
+        "COMPLIANT_WITH_EVIDENCE",
+        "NOT_APPLICABLE",
+        "REVIEW_BLOCKED"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational",
+        "unknown"
+      ]
+    },
+    "risk": {
+      "type": "string",
+      "minLength": 1
+    },
+    "affected_component": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "edition",
+          "provision",
+          "page"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "location",
+          "excerpt_or_reference"
+        ],
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "excerpt_or_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "validation_performed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "recommended_remediation": {
+      "type": "string"
+    },
+    "reconciliation_status": {
+      "enum": [
+        "pending_reconciliation",
+        "validated",
+        "needs_counsel",
+        "rejected",
+        "duplicate"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "enum": [
+              "CONFIRMED_FAILURE",
+              "COMPLIANT_WITH_EVIDENCE"
+            ]
+          }
+        },
+        "required": [
+          "classification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          },
+          "source_references": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

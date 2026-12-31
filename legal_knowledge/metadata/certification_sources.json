@@ -1,0 +1,51 @@
+{
+  "notice": "These are discovery resources, not endorsements or guarantees. Validate accreditation, scope, status, and provider directly before procurement.",
+  "sources": [
+    {
+      "framework": "SOC 2",
+      "source": "AICPA SOC services",
+      "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "route": "Engage an appropriately licensed independent CPA firm to perform the applicable SOC examination and issue a report.",
+      "important_distinction": "SOC 2 is an attestation report, not a product certificate. AICPA does not certify a company as SOC 2 compliant."
+    },
+    {
+      "framework": "ISO/IEC 27001",
+      "source": "IAF CertSearch",
+      "url": "https://www.iafcertsearch.org/",
+      "india_accreditation_source": "NABCB accredited certification bodies",
+      "india_accreditation_url": "https://nabcb.qci.org.in/",
+      "route": "Use a certification body accredited for the relevant standard and scope by a recognized accreditation body; independently verify its current accreditation and certificate scope.",
+      "important_distinction": "The certificate scope, sites, exclusions, validity, and accreditation matter; certification is not a blanket legal-compliance guarantee."
+    },
+    {
+      "framework": "ISO/IEC 27701",
+      "source": "IAF CertSearch",
+      "url": "https://www.iafcertsearch.org/",
+      "india_accreditation_source": "NABCB",
+      "india_accreditation_url": "https://nabcb.qci.org.in/",
+      "route": "Confirm the current standard edition and accreditation/scheme arrangements with the certification body and accreditation body before engagement.",
+      "important_distinction": "Do not assume certification availability, standalone status, or legal compliance; validate the applicable scheme and scope."
+    },
+    {
+      "framework": "HIPAA",
+      "source": "U.S. Department of Health and Human Services, HIPAA",
+      "url": "https://www.hhs.gov/hipaa/",
+      "route": "Use counsel and qualified privacy/security assessors to evaluate applicable HIPAA requirements and document evidence.",
+      "important_distinction": "HHS does not issue an official HIPAA compliance certification. Treat vendor 'HIPAA certified' claims cautiously."
+    },
+    {
+      "framework": "OWASP ASVS / OWASP Top 10",
+      "source": "OWASP project pages",
+      "url": "https://owasp.org/",
+      "route": "Use the selected project release as a verification/testing reference; use separately recognized security qualifications or assessors where needed.",
+      "important_distinction": "OWASP project guidance is not itself a government or organizational compliance certificate."
+    },
+    {
+      "framework": "NIST Cybersecurity Framework",
+      "source": "NIST CSF",
+      "url": "https://www.nist.gov/cyberframework",
+      "route": "Use the framework for risk and control outcomes; identify any separate scheme or contract if external attestation is needed.",
+      "important_distinction": "NIST CSF adoption is not a NIST-issued certification."
+    }
+  ]
+}
